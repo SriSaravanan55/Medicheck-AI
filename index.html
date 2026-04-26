@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MediCheck AI v4</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{
+  --blue:#4361ee;--mint:#00c9a7;--teal:#00a896;--purple:#7b2d8b;
+  --pink:#f72585;--orange:#ff6b35;--yellow:#ffd166;--red:#ef233c;--green:#06d6a0;
+  --bg:#f0f7ff;--white:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#e5e7eb;
+  --shadow:0 4px 24px rgba(67,97,238,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* NAV */
+nav{background:linear-gradient(135deg,#4361ee,#00c9a7);padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:58px;box-shadow:0 2px 16px rgba(67,97,238,.25);position:sticky;top:0;z-index:200;}
+.nav-brand{display:flex;align-items:center;gap:7px;}
+.nav-brand h1{font-family:'Nunito',sans-serif;font-size:1.15rem;font-weight:900;color:white;}
+.nav-tabs{display:flex;gap:3px;flex-wrap:wrap;}
+.nav-tab{padding:6px 11px;border-radius:18px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.76rem;background:rgba(255,255,255,.15);color:white;transition:all .2s;}
+.nav-tab:hover,.nav-tab.active{background:white;color:var(--blue);}
+.lang-toggle{display:flex;gap:3px;}
+.lang-btn{padding:4px 10px;border-radius:14px;border:2px solid rgba(255,255,255,.4);background:transparent;color:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:.75rem;cursor:pointer;transition:all .2s;}
+.lang-btn.active{background:white;color:var(--blue);border-color:white;}
+
+/* LAYOUT */
+.container{max-width:860px;margin:0 auto;padding:22px 14px 80px;}
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+
+/* CARDS */
+.card{background:white;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.card-title{font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+
+/* HERO */
+.hero{border-radius:20px;padding:28px 24px;color:white;margin-bottom:18px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);}
+.hero h2{font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:900;margin-bottom:5px;}
+.hero p{opacity:.9;font-size:.88rem;max-width:440px;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.hero-chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:3px 11px;font-size:.73rem;font-weight:600;}
+.h-blue{background:linear-gradient(135deg,#4361ee,#00c9a7);}
+.h-green{background:linear-gradient(135deg,#06d6a0,#4361ee);}
+.h-orange{background:linear-gradient(135deg,#ff6b35,#f72585);}
+.h-purple{background:linear-gradient(135deg,#7b2d8b,#4361ee);}
+
+/* DISCLAIMER */
+.disc{background:#fff8e1;border:2px solid #ffd166;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:.81rem;color:#7c5e00;display:flex;gap:9px;}
+
+/* FORM */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px;}
+.form-group label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:5px;}
+input[type=text],input[type=number],textarea,select{width:100%;background:#f8faff;border:2px solid var(--border);border-radius:11px;padding:10px 12px;font-family:'Inter',sans-serif;font-size:.91rem;color:var(--text);transition:border-color .2s;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);background:white;}
+textarea{resize:vertical;min-height:85px;}
+
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.ex-btn{background:#f0f4ff;border:1.5px solid #c7d2fe;border-radius:18px;padding:4px 11px;font-size:.74rem;color:var(--blue);cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;transition:all .15s;}
+.ex-btn:hover{background:var(--blue);color:white;}
+.ex-btn.ta{background:#fdf2f8;border-color:#f0abfc;color:#9d174d;}
+.ex-btn.ta:hover{background:#9d174d;color:white;}
+
+/* BUTTONS */
+.btn{padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;transition:all .2s;display:inline-flex;align-items:center;gap:7px;}
+.btn-primary{background:linear-gradient(135deg,#4361ee,#00c9a7);color:white;width:100%;justify-content:center;margin-top:12px;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(67,97,238,.3);}
+.btn-primary:disabled{opacity:.5;transform:none;cursor:not-allowed;}
+.btn-sm{padding:6px 13px;font-size:.78rem;border-radius:9px;}
+.btn-red{background:#fee2e2;color:var(--red);}
+.btn-red:hover{background:var(--red);color:white;}
+.btn-green{background:linear-gradient(135deg,#06d6a0,#4361ee);color:white;}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(6,214,160,.3);}
+.btn-orange{background:linear-gradient(135deg,#ff6b35,#f72585);color:white;}
+.btn-orange:hover{transform:translateY(-2px);}
+.btn-pdf{background:linear-gradient(135deg,#7b2d8b,#4361ee);color:white;width:100%;justify-content:center;margin-top:10px;}
+.btn-pdf:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(123,45,139,.3);}
+
+/* LOADING */
+.loading{text-align:center;padding:36px;}
+.spinner{display:inline-block;width:40px;height:40px;border:4px solid #e5e7eb;border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:10px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESULT CARDS */
+.result-card{border-radius:14px;padding:18px;margin-bottom:12px;border:2px solid transparent;animation:slideUp .35s ease both;position:relative;}
+.result-card:nth-child(2){animation-delay:.08s}.result-card:nth-child(3){animation-delay:.16s}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.rc-1{background:linear-gradient(135deg,#eff6ff,#e0f2fe);border-color:#93c5fd;}
+.rc-2{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#86efac;}
+.rc-3{background:linear-gradient(135deg,#fdf4ff,#fce7f3);border-color:#f0abfc;}
+.result-rank{position:absolute;top:11px;right:13px;font-family:'Nunito',sans-serif;font-size:.68rem;font-weight:800;background:rgba(0,0,0,.06);padding:2px 8px;border-radius:18px;color:var(--muted);}
+.cname{font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:7px;padding-right:60px;}
+.match-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.match-track{flex:1;height:6px;background:rgba(0,0,0,.08);border-radius:8px;overflow:hidden;}
+.match-fill{height:6px;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--mint));transition:width 1s cubic-bezier(.16,1,.3,1);}
+.match-pct{font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;color:var(--blue);white-space:nowrap;}
+.sev{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:18px;font-size:.74rem;font-weight:700;margin-bottom:9px;font-family:'Nunito',sans-serif;}
+.sev-s{background:#fee2e2;color:#b91c1c;}.sev-m{background:#fef3c7;color:#92400e;}.sev-mi{background:#dcfce7;color:#166534;}
+.acc-item{border-bottom:1px solid rgba(0,0,0,.05);}
+.acc-item:last-child{border-bottom:none;}
+.acc-hdr{width:100%;text-align:left;padding:8px 12px;background:rgba(255,255,255,.6);border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.83rem;display:flex;justify-content:space-between;align-items:center;transition:background .15s;}
+.acc-hdr:hover{background:rgba(255,255,255,.9);}
+.acc-body{display:none;padding:8px 12px;background:rgba(255,255,255,.4);font-size:.84rem;}
+.acc-body.open{display:block;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.acc-body ul{padding-left:15px;}.acc-body li{margin-bottom:3px;line-height:1.5;}
+.pill{display:inline-block;background:white;border:1px solid var(--border);border-radius:7px;padding:2px 8px;margin:2px;font-size:.78rem;}
+.doc-box{background:linear-gradient(135deg,#e0f7fa,#b2ebf2);border-radius:11px;padding:10px 13px;margin-top:8px;display:flex;gap:9px;align-items:center;}
+.doc-info small{display:block;font-size:.71rem;color:var(--muted);}
+.doc-info strong{font-size:.86rem;font-family:'Nunito',sans-serif;}
+.hosp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;}
+.hosp-btn{padding:9px;border-radius:10px;border:2px solid;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.78rem;transition:all .2s;text-align:center;}
+.hb1{background:#fef3c7;border-color:#fbbf24;color:#92400e;}.hb1:hover{background:#fbbf24;color:white;}
+.hb2{background:#dcfce7;border-color:#4ade80;color:#166534;}.hb2:hover{background:#22c55e;color:white;}
+.hb3{background:#e0f2fe;border-color:#38bdf8;color:#0369a1;}.hb3:hover{background:#0ea5e9;color:white;}
+.hb4{background:#fce7f3;border-color:#f0abfc;color:#86198f;}.hb4:hover{background:#d946ef;color:white;}
+
+/* CHAT */
+.chat-win{height:340px;overflow-y:auto;background:#f8faff;border-radius:12px;padding:12px;margin-bottom:11px;display:flex;flex-direction:column;gap:8px;border:2px solid var(--border);}
+.msg{max-width:80%;padding:9px 12px;border-radius:14px;font-size:.86rem;line-height:1.55;animation:fadeIn .2s ease;}
+.msg-bot{background:linear-gradient(135deg,#e0f7fa,#e8f5e9);align-self:flex-start;border-bottom-left-radius:3px;}
+.msg-user{background:linear-gradient(135deg,#4361ee,#00c9a7);color:white;align-self:flex-end;border-bottom-right-radius:3px;}
+.chat-row{display:flex;gap:8px;}
+.chat-row input{flex:1;}
+.btn-send{background:linear-gradient(135deg,#4361ee,#00c9a7);color:white;padding:10px 16px;border-radius:11px;border:none;cursor:pointer;font-size:.95rem;transition:all .2s;}
+.btn-send:hover{transform:scale(1.05);}
+.quick-qs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;}
+.qq{background:#e0f2fe;border:1.5px solid #7dd3fc;border-radius:18px;padding:4px 10px;font-size:.74rem;color:#0369a1;cursor:pointer;font-weight:600;transition:all .15s;}
+.qq:hover{background:#0369a1;color:white;}
+.qq.ta{background:#fce7f3;border-color:#f0abfc;color:#9d174d;}
+.qq.ta:hover{background:#9d174d;color:white;}
+.typing{display:flex;gap:4px;align-items:center;padding:9px 12px;background:#e0f7fa;border-radius:14px;align-self:flex-start;}
+.typing span{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:bounce 1s infinite;}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.30s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* HISTORY */
+.hist-item{border-radius:12px;padding:13px 15px;margin-bottom:9px;background:white;border:1.5px solid var(--border);display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;transition:box-shadow .15s;}
+.hist-item:hover{box-shadow:var(--shadow);}
+.h-date{font-size:.71rem;color:var(--muted);}.h-cond{font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;}
+.h-sym{font-size:.81rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px;}
+.empty{text-align:center;padding:36px;color:var(--muted);}
+.empty-icon{font-size:2.6rem;margin-bottom:9px;}
+
+/* STATS */
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px;}
+.stat-card{background:white;border-radius:14px;padding:16px;text-align:center;box-shadow:var(--shadow);}
+.stat-num{font-family:'Nunito',sans-serif;font-size:1.8rem;font-weight:900;}
+.stat-lbl{font-size:.73rem;color:var(--muted);margin-top:2px;}
+.c1 .stat-num{color:var(--blue);}.c2 .stat-num{color:var(--mint);}.c3 .stat-num{color:var(--orange);}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.chart-card{background:white;border-radius:16px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.chart-card h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;margin-bottom:12px;}
+.chart-full{background:white;border-radius:16px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:14px;}
+.chart-full h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;margin-bottom:12px;}
+
+/* BMI CALCULATOR */
+.bmi-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.gender-row{display:flex;gap:10px;margin-bottom:4px;}
+.gender-btn{flex:1;padding:10px;border-radius:11px;border:2px solid var(--border);background:#f8faff;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;transition:all .2s;text-align:center;}
+.gender-btn.active{border-color:var(--blue);background:#eff6ff;color:var(--blue);}
+.bmi-result{border-radius:16px;padding:22px;margin-top:14px;animation:slideUp .3s ease;}
+.bmi-gauge{position:relative;margin:0 auto 16px;width:180px;height:90px;}
+.gauge-arc{width:180px;height:90px;}
+.score-circle{width:100px;height:100px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 14px;border:6px solid;}
+.score-num{font-family:'Nunito',sans-serif;font-size:2rem;font-weight:900;}
+.score-lbl{font-size:.72rem;font-weight:600;}
+.bmi-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
+.bmi-stat{background:rgba(255,255,255,.7);border-radius:11px;padding:12px;text-align:center;}
+.bmi-stat .val{font-family:'Nunito',sans-serif;font-size:1.3rem;font-weight:900;}
+.bmi-stat .lbl{font-size:.72rem;color:var(--muted);margin-top:2px;}
+.bmi-bar-container{margin-top:14px;}
+.bmi-bar-track{height:12px;border-radius:10px;background:linear-gradient(90deg,#3b82f6 0%,#06d6a0 25%,#ffd166 55%,#ef233c 80%);position:relative;margin-bottom:6px;}
+.bmi-marker{position:absolute;top:-4px;width:20px;height:20px;border-radius:50%;background:white;border:3px solid #1a1a2e;transform:translateX(-50%);transition:left 1s cubic-bezier(.16,1,.3,1);}
+.bmi-bar-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);}
+.tip-list{margin-top:12px;}
+.tip-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:.85rem;padding:8px 10px;background:rgba(255,255,255,.6);border-radius:9px;}
+
+/* DIARY */
+.mood-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.mood-btn{padding:10px 14px;border-radius:14px;border:2px solid var(--border);background:white;cursor:pointer;font-size:1.3rem;transition:all .2s;flex:1;min-width:60px;text-align:center;}
+.mood-btn:hover,.mood-btn.active{border-color:var(--blue);background:#eff6ff;transform:scale(1.05);}
+.energy-row{display:flex;gap:6px;margin-bottom:14px;}
+.energy-btn{flex:1;padding:8px 4px;border-radius:9px;border:2px solid var(--border);background:white;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.78rem;text-align:center;transition:all .2s;}
+.energy-btn.active{border-color:var(--orange);background:#fff7ed;color:var(--orange);}
+.diary-item{border-radius:12px;padding:14px 16px;margin-bottom:10px;background:white;border:1.5px solid var(--border);animation:slideUp .3s ease;}
+.diary-date{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:5px;}
+.diary-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+.diary-mood{font-size:1.4rem;}
+.diary-energy{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:2px 8px;font-size:.76rem;color:#c2410c;font-weight:700;}
+.diary-sym{font-size:.84rem;color:var(--muted);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px;}
+.cal-day{padding:6px 4px;border-radius:7px;text-align:center;font-size:.7rem;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid transparent;}
+.cal-day.has-entry{background:#e0f7fa;border-color:#7dd3fc;color:#0369a1;}
+.cal-day.mood-great{background:#dcfce7;border-color:#86efac;color:#166534;}
+.cal-day.mood-good{background:#e0f7fa;border-color:#7dd3fc;color:#0369a1;}
+.cal-day.mood-neutral{background:#fef3c7;border-color:#fbbf24;color:#92400e;}
+.cal-day.mood-bad{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;}
+.cal-day.today{font-weight:900;ring:2px solid var(--blue);}
+
+/* REPORT TAB */
+.report-preview{background:#f8faff;border:2px dashed var(--border);border-radius:14px;padding:24px;text-align:center;margin-bottom:14px;}
+.report-preview .rp-icon{font-size:3.5rem;margin-bottom:10px;}
+.report-preview h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:6px;}
+.report-preview p{font-size:.85rem;color:var(--muted);}
+.report-includes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px;}
+.ri-card{background:white;border-radius:11px;padding:13px;border:1.5px solid var(--border);display:flex;gap:9px;align-items:flex-start;}
+.ri-icon{font-size:1.4rem;flex-shrink:0;}
+.ri-text strong{display:block;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;}
+.ri-text span{font-size:.77rem;color:var(--muted);}
+.no-data-box{background:#fff8e1;border:2px solid #ffd166;border-radius:12px;padding:16px;text-align:center;font-size:.85rem;color:#7c5e00;}
+
+/* HOSPITAL */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px;}
+.cat-card{background:white;border-radius:14px;padding:17px;text-align:center;cursor:pointer;border:2px solid var(--border);transition:all .2s;box-shadow:var(--shadow);}
+.cat-card:hover{transform:translateY(-3px);}
+.cat-icon{font-size:1.8rem;margin-bottom:6px;}
+.cat-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:.83rem;}
+.cat-desc{font-size:.72rem;color:var(--muted);margin-top:2px;}
+.cc1{border-color:#93c5fd;background:#eff6ff;}.cc2{border-color:#fca5a5;background:#fef2f2;}
+.cc3{border-color:#86efac;background:#f0fdf4;}.cc4{border-color:#fde68a;background:#fffbeb;}
+.cc5{border-color:#c4b5fd;background:#f5f3ff;}.cc6{border-color:#f0abfc;background:#fdf4ff;}
+.tip-box{background:linear-gradient(135deg,#e0f7fa,#e8f5e9);border-radius:12px;padding:14px;margin-bottom:14px;}
+.tip-box h3{font-family:'Nunito',sans-serif;font-weight:800;margin-bottom:8px;}
+.ti{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:.85rem;}
+.search-row{display:flex;gap:9px;margin-bottom:14px;}
+.search-row input{flex:1;}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+
+.error-box{background:#fee2e2;border:2px solid #fca5a5;border-radius:12px;padding:14px;text-align:center;color:#b91c1c;}
+
+/* RESPONSIVE */
+@media(max-width:580px){
+  .form-row,.bmi-form-grid,.bmi-stats-grid,.charts-grid,.report-includes,.hosp-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}.spec-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-bar{grid-template-columns:1fr 1fr}.nav-tab{padding:5px 8px;font-size:.7rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><span style="font-size:1.3rem">🏥</span><h1>MediCheck AI</h1></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active"  onclick="showTab('analyze',this)">🔍 Analyze</button>
+    <button class="nav-tab"         onclick="showTab('chatbot',this)">💬 Chat</button>
+    <button class="nav-tab"         onclick="showTab('bmi',this)">⚖️ BMI</button>
+    <button class="nav-tab"         onclick="showTab('diary',this)">📔 Diary</button>
+    <button class="nav-tab"         onclick="showTab('report',this)">📄 Report</button>
+    <button class="nav-tab"         onclick="showTab('trends',this)">📊 Trends</button>
+    <button class="nav-tab"         onclick="showTab('hospital',this)">🏥 Hospital</button>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+    <button class="lang-btn"        id="btnTA" onclick="setLang('ta')">தமிழ்</button>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ══ ANALYZE ══ -->
+<div id="tab-analyze" class="tab-panel active">
+  <div class="hero h-blue">
+    <h2 id="heroTitle">🩺 Smart Symptom Analyzer</h2>
+    <p id="heroDesc">Enter symptoms in English or Tamil — AI searches the vector database.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">🧠 Endee Vector DB</span>
+      <span class="hero-chip">🌐 Tamil + English</span>
+      <span class="hero-chip">💊 Medicine Tips</span>
+      <span class="hero-chip">📄 PDF Report</span>
+    </div>
+  </div>
+  <div class="disc"><span style="font-size:1rem;flex-shrink:0">⚠️</span><span id="discText"><strong>Disclaimer:</strong> Educational only. NOT a substitute for medical advice. Emergencies: call <strong>108</strong>.</span></div>
+  <div class="card">
+    <div class="card-title" id="formTitle">📝 Enter Symptoms</div>
+    <div class="form-row">
+      <div class="form-group"><label id="lblName">Name (optional)</label><input type="text" id="patName" placeholder="e.g. Saravanan"></div>
+      <div class="form-group"><label id="lblAge">Age (optional)</label><input type="number" id="patAge" placeholder="22" min="1" max="120"></div>
+    </div>
+    <div class="form-group"><label id="lblSym">Symptoms</label><textarea id="symptoms" placeholder="e.g. fever, headache, body pain..."></textarea></div>
+    <div class="examples" id="exEN">
+      <span style="font-size:.75rem;color:var(--muted);align-self:center">Try:</span>
+      <button class="ex-btn" onclick="setEx('fever, cough, sore throat')">fever+cough</button>
+      <button class="ex-btn" onclick="setEx('headache, stiff neck, light sensitivity')">headache+stiff neck</button>
+      <button class="ex-btn" onclick="setEx('stomach pain, nausea, vomiting')">stomach pain</button>
+      <button class="ex-btn" onclick="setEx('chest pain, shortness of breath')">chest pain</button>
+      <button class="ex-btn" onclick="setEx('joint pain, swelling, morning stiffness')">joint pain</button>
+    </div>
+    <div class="examples" id="exTA" style="display:none">
+      <span style="font-size:.75rem;color:#9d174d;align-self:center">முயற்சி:</span>
+      <button class="ex-btn ta" onclick="setEx('காய்ச்சல், இருமல், தொண்டை வலி')">காய்ச்சல்+இருமல்</button>
+      <button class="ex-btn ta" onclick="setEx('தலைவலி, கழுத்து விறைப்பு')">தலைவலி</button>
+      <button class="ex-btn ta" onclick="setEx('வயிற்று வலி, குமட்டல், வாந்தி')">வயிற்று வலி</button>
+      <button class="ex-btn ta" onclick="setEx('நெஞ்சு வலி, மூச்சு திணறல்')">நெஞ்சு வலி</button>
+    </div>
+    <button class="btn btn-primary" id="analyzeBtn" onclick="analyze()"><span id="btnTxt">🔍 Analyze Symptoms</span></button>
+  </div>
+  <div id="results"></div>
+</div>
+
+<!-- ══ CHATBOT ══ -->
+<div id="tab-chatbot" class="tab-panel">
+  <div class="card">
+    <div class="card-title">💬 Ask Dr. MediCheck</div>
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:12px">Ask in English or Tamil about symptoms, medicines, or first aid.</p>
+    <div class="quick-qs">
+      <button class="qq" onclick="sendQ('What to do for fever?')">Fever help</button>
+      <button class="qq" onclick="sendQ('Paracetamol dosage?')">Paracetamol</button>
+      <button class="qq" onclick="sendQ('Emergency numbers India')">Emergency 🚨</button>
+      <button class="qq" onclick="sendQ('When to see a doctor?')">See doctor</button>
+      <button class="qq" onclick="sendQ('How to check BMI?')">BMI help</button>
+      <button class="qq ta" onclick="sendQ('காய்ச்சலுக்கு என்ன செய்வது?')">காய்ச்சல்</button>
+      <button class="qq ta" onclick="sendQ('அவசர எண் என்ன?')">அவசர எண் 🚨</button>
+    </div>
+    <div class="chat-win" id="chatWin">
+      <div class="msg msg-bot">👋 Hello! I'm <strong>Dr. MediCheck</strong>.<br><br>Ask me about symptoms, medicines, first aid — in <strong>English or Tamil</strong>! 😊<br><em style="font-size:.77rem;opacity:.7">⚠️ For emergencies call 108.</em></div>
+    </div>
+    <div class="chat-row">
+      <input type="text" id="chatIn" placeholder="Type in English or Tamil...">
+      <button class="btn-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BMI CALCULATOR ══ -->
+<div id="tab-bmi" class="tab-panel">
+  <div class="hero h-green"><h2>⚖️ BMI & Health Calculator</h2><p>Calculate your BMI, ideal weight, daily calories, and personal health score.</p>
+    <div class="hero-chips"><span class="hero-chip">📊 Health Score</span><span class="hero-chip">🍽️ Calorie Needs</span><span class="hero-chip">⚖️ Ideal Weight</span><span class="hero-chip">💡 Health Tips</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📋 Your Details</div>
+    <div class="form-group" style="margin-bottom:12px"><label>Gender</label>
+      <div class="gender-row">
+        <button class="gender-btn active" id="gMale"   onclick="setGender('male')">👨 Male</button>
+        <button class="gender-btn"        id="gFemale" onclick="setGender('female')">👩 Female</button>
+      </div>
+    </div>
+    <div class="bmi-form-grid">
+      <div class="form-group"><label>Height (cm)</label><input type="number" id="bHeight" placeholder="e.g. 170" min="100" max="250"></div>
+      <div class="form-group"><label>Weight (kg)</label><input type="number" id="bWeight" placeholder="e.g. 65" min="20" max="300"></div>
+      <div class="form-group"><label>Age</label><input type="number" id="bAge" placeholder="e.g. 22" min="5" max="120"></div>
+      <div class="form-group"><label>Activity Level</label>
+        <select id="bActivity">
+          <option value="1.2">Sedentary (desk job)</option>
+          <option value="1.375">Light (1-3 days/week)</option>
+          <option value="1.55" selected>Moderate (3-5 days/week)</option>
+          <option value="1.725">Active (6-7 days/week)</option>
+          <option value="1.9">Very Active (athlete)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-green" style="width:100%;justify-content:center" onclick="calcBMI()">⚖️ Calculate My Health Score</button>
+  </div>
+  <div id="bmiResult"></div>
+</div>
+
+<!-- ══ DIARY ══ -->
+<div id="tab-diary" class="tab-panel">
+  <div class="hero h-purple"><h2>📔 Daily Health Diary</h2><p>Track your mood, energy, and symptoms every day to monitor your health trends over time.</p></div>
+  <div class="card">
+    <div class="card-title">😊 Today's Entry — <span id="todayDate" style="color:var(--blue)"></span></div>
+    <div class="form-group" style="margin-bottom:12px"><label>How are you feeling today?</label>
+      <div class="mood-row">
+        <button class="mood-btn" id="mood-great"   onclick="setMood('😄','Great')">😄<br><span style="font-size:.65rem">Great</span></button>
+        <button class="mood-btn" id="mood-good"    onclick="setMood('🙂','Good')">🙂<br><span style="font-size:.65rem">Good</span></button>
+        <button class="mood-btn" id="mood-neutral" onclick="setMood('😐','Neutral')">😐<br><span style="font-size:.65rem">Neutral</span></button>
+        <button class="mood-btn" id="mood-bad"     onclick="setMood('😔','Low')">😔<br><span style="font-size:.65rem">Low</span></button>
+        <button class="mood-btn" id="mood-sick"    onclick="setMood('🤒','Sick')">🤒<br><span style="font-size:.65rem">Sick</span></button>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:12px"><label>Energy Level (1–10)</label>
+      <div class="energy-row" id="energyRow">
+        <!-- filled by JS -->
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:10px"><label>Any symptoms today? (optional)</label><input type="text" id="diarySym" placeholder="e.g. mild headache, fatigue..."></div>
+    <div class="form-group" style="margin-bottom:12px"><label>Notes (optional)</label><textarea id="diaryNotes" placeholder="How was your day? Any health concerns?" style="min-height:65px"></textarea></div>
+    <button class="btn btn-primary" onclick="saveDiary()">💾 Save Today's Entry</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="justify-content:space-between">
+      <span>📅 Health Calendar</span>
+      <button class="btn btn-sm btn-red" onclick="clearDiary()">🗑 Clear</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Recent Entries</div>
+    <div id="diaryList"></div>
+  </div>
+</div>
+
+<!-- ══ HEALTH REPORT ══ -->
+<div id="tab-report" class="tab-panel">
+  <div class="hero h-purple"><h2>📄 Health Report Generator</h2><p>Generate a professional PDF report of your last symptom analysis, including conditions, medicines, doctor advice, and BMI data.</p>
+    <div class="hero-chips"><span class="hero-chip">📋 Patient Info</span><span class="hero-chip">🦠 Conditions Found</span><span class="hero-chip">💊 Medicines</span><span class="hero-chip">⚖️ BMI Data</span></div>
+  </div>
+  <div id="reportContent"></div>
+</div>
+
+<!-- ══ TRENDS ══ -->
+<div id="tab-trends" class="tab-panel">
+  <div class="stats-bar">
+    <div class="stat-card c1"><div class="stat-num" id="stTotal">0</div><div class="stat-lbl">Total Queries</div></div>
+    <div class="stat-card c2"><div class="stat-num" id="stMild">0</div><div class="stat-lbl">Mild Cases</div></div>
+    <div class="stat-card c3"><div class="stat-num" id="stSevere">0</div><div class="stat-lbl">Severe Cases</div></div>
+  </div>
+  <div class="chart-full"><h3>📈 Query Trend</h3><canvas id="trendChart" height="80"></canvas></div>
+  <div class="charts-grid">
+    <div class="chart-card"><h3>🦠 Top Conditions</h3><canvas id="condChart" height="180"></canvas></div>
+    <div class="chart-card"><h3>⚠️ Severity Split</h3><canvas id="sevChart" height="180"></canvas></div>
+  </div>
+  <div class="card"><div class="card-title">💡 Insights</div><div id="insightsBox" style="font-size:.85rem;color:var(--muted)">Analyze symptoms to see insights.</div></div>
+</div>
+
+<!-- ══ HOSPITAL ══ -->
+<div id="tab-hospital" class="tab-panel">
+  <div class="hero h-orange"><h2>🏥 Find Nearby Hospitals</h2><p>Locate hospitals, clinics, pharmacies & specialists near you instantly.</p></div>
+  <div class="tip-box">
+    <h3>🚨 Emergency Numbers</h3>
+    <div class="ti"><span>🚑</span><span><strong>Ambulance:</strong> 108 (Free, 24/7)</span></div>
+    <div class="ti"><span>👮</span><span><strong>Police:</strong> 100</span></div>
+    <div class="ti"><span>📞</span><span><strong>Health Helpline:</strong> 1800-180-1104</span></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🔍 Search by Location</div>
+    <div class="search-row"><input type="text" id="cityIn" placeholder="Enter city, area or pincode (e.g. Karur, Chennai, 641001)"><button class="btn btn-primary" style="width:auto;margin-top:0" onclick="searchHosp()">Search</button></div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card cc1" onclick="openMap('hospital near me')"><div class="cat-icon">🏥</div><div class="cat-name">All Hospitals</div><div class="cat-desc">General nearby</div></div>
+    <div class="cat-card cc2" onclick="openMap('24 hour emergency hospital near me')"><div class="cat-icon">🚨</div><div class="cat-name">Emergency 24hr</div><div class="cat-desc">Round the clock</div></div>
+    <div class="cat-card cc3" onclick="openMap('government hospital near me')"><div class="cat-icon">🏛️</div><div class="cat-name">Govt Hospital</div><div class="cat-desc">Free/subsidised</div></div>
+    <div class="cat-card cc4" onclick="openMap('pharmacy medical store near me')"><div class="cat-icon">💊</div><div class="cat-name">Pharmacy</div><div class="cat-desc">Medicine shops</div></div>
+    <div class="cat-card cc5" onclick="openMap('blood test diagnostic lab near me')"><div class="cat-icon">🧪</div><div class="cat-name">Diagnostic Lab</div><div class="cat-desc">Blood tests</div></div>
+    <div class="cat-card cc6" onclick="openMap('general physician clinic near me')"><div class="cat-icon">👨‍⚕️</div><div class="cat-name">GP Clinic</div><div class="cat-desc">Family doctor</div></div>
+  </div>
+  <div class="card"><div class="card-title">🩺 Find Specialist</div>
+    <div class="spec-grid">
+      <div class="cat-card cc1" onclick="openMap('cardiologist near me')"><div class="cat-icon">❤️</div><div class="cat-name" style="font-size:.8rem">Cardiologist</div></div>
+      <div class="cat-card cc2" onclick="openMap('neurologist near me')"><div class="cat-icon">🧠</div><div class="cat-name" style="font-size:.8rem">Neurologist</div></div>
+      <div class="cat-card cc3" onclick="openMap('pulmonologist near me')"><div class="cat-icon">🫁</div><div class="cat-name" style="font-size:.8rem">Pulmonologist</div></div>
+      <div class="cat-card cc4" onclick="openMap('gastroenterologist near me')"><div class="cat-icon">🫃</div><div class="cat-name" style="font-size:.8rem">Gastro</div></div>
+      <div class="cat-card cc5" onclick="openMap('orthopaedic doctor near me')"><div class="cat-icon">🦴</div><div class="cat-name" style="font-size:.8rem">Orthopaedic</div></div>
+      <div class="cat-card cc6" onclick="openMap('ENT doctor near me')"><div class="cat-icon">👂</div><div class="cat-name" style="font-size:.8rem">ENT</div></div>
+      <div class="cat-card cc1" onclick="openMap('dermatologist near me')"><div class="cat-icon">🧴</div><div class="cat-name" style="font-size:.8rem">Dermatologist</div></div>
+      <div class="cat-card cc3" onclick="openMap('ophthalmologist eye doctor near me')"><div class="cat-icon">👁️</div><div class="cat-name" style="font-size:.8rem">Eye Doctor</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ── State ─────────────────────────────────────────────────────
+let lang='en', gender='male', selMood='😐', selMoodLbl='Neutral', selEnergy=5;
+let lastAnalysis=null, lastBMI=null;
+let tChart=null, cChart=null, sChart=null;
+
+// ── Lang toggle ───────────────────────────────────────────────
+function setLang(l){
+  lang=l;
+  document.getElementById('btnEN').classList.toggle('active',l==='en');
+  document.getElementById('btnTA').classList.toggle('active',l==='ta');
+  const ta=l==='ta';
+  document.getElementById('heroTitle').textContent = ta?'🩺 நோய் அறிகுறி பகுப்பாய்வி':'🩺 Smart Symptom Analyzer';
+  document.getElementById('heroDesc').textContent  = ta?'தமிழில் அல்லது ஆங்கிலத்தில் அறிகுறிகளை தட்டச்சு செய்யுங்கள்.':'Enter symptoms in English or Tamil — AI searches the vector database.';
+  document.getElementById('formTitle').textContent = ta?'📝 அறிகுறிகளை உள்ளிடுங்கள்':'📝 Enter Symptoms';
+  document.getElementById('lblName').textContent   = ta?'பெயர் (விரும்பினால்)':'Name (optional)';
+  document.getElementById('lblAge').textContent    = ta?'வயது':'Age (optional)';
+  document.getElementById('lblSym').textContent    = ta?'உங்கள் அறிகுறிகள்':'Symptoms';
+  document.getElementById('btnTxt').textContent    = ta?'🔍 பகுப்பாய்வு':'🔍 Analyze Symptoms';
+  document.getElementById('exEN').style.display    = ta?'none':'flex';
+  document.getElementById('exTA').style.display    = ta?'flex':'none';
+}
+
+// ── Tab ───────────────────────────────────────────────────────
+function showTab(n,el){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+n).classList.add('active');
+  if(el)el.classList.add('active');
+  if(n==='trends') loadTrends();
+  if(n==='diary')  loadDiary();
+  if(n==='report') loadReport();
+}
+
+function setEx(t){document.getElementById('symptoms').value=t;document.getElementById('symptoms').focus();}
+function sevCls(s){if(!s)return'sev-mi';const l=s.toLowerCase();if(l.includes('severe')&&!l.includes('moderate'))return'sev-s';if(l.includes('moderate'))return'sev-m';return'sev-mi';}
+function sevIcon(s){if(!s)return'🟢';const l=s.toLowerCase();if(l.includes('severe')&&!l.includes('moderate'))return'🔴';if(l.includes('moderate'))return'🟡';return'🟢';}
+function toggle(id){const el=document.getElementById(id);el.classList.toggle('open');el.previousElementSibling.querySelector('.arr').textContent=el.classList.contains('open')?'▲':'▼';}
+
+// ── Analyze ───────────────────────────────────────────────────
+async function analyze(){
+  const sym=document.getElementById('symptoms').value.trim();
+  if(!sym){alert('Please enter symptoms!');return;}
+  const btn=document.getElementById('analyzeBtn'),t=document.getElementById('btnTxt');
+  btn.disabled=true;t.innerHTML='⏳ Analyzing...';
+  document.getElementById('results').innerHTML='<div class="loading"><div class="spinner"></div><p style="color:var(--blue);font-weight:600">Searching Endee Vector DB...</p></div>';
+  try{
+    const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({symptoms:sym,name:document.getElementById('patName').value,age:document.getElementById('patAge').value,lang})});
+    const d=await res.json();
+    if(d.error){document.getElementById('results').innerHTML=`<div class="error-box">❌ ${d.error}</div>`;return;}
+    lastAnalysis={symptoms:sym,conditions:d.conditions,name:document.getElementById('patName').value,age:document.getElementById('patAge').value,lang};
+    const rcC=['rc-1','rc-2','rc-3'],rk=lang==='ta'?['முதல்','இரண்டாம்','மூன்றாம்']:['1st','2nd','3rd'];
+    let html=`<div style="margin-bottom:10px"><span style="font-family:Nunito,sans-serif;font-size:.92rem;font-weight:800;color:var(--blue)">🎯 Results: "${d.symptoms}"</span></div>`;
+    d.conditions.forEach((c,i)=>{
+      const u='u'+i+'_'+Math.random().toString(36).slice(2,6);
+      html+=`<div class="result-card ${rcC[i]}"><div class="result-rank">${rk[i]}</div>
+        <div class="cname">🏥 ${c.condition}</div>
+        <div class="match-row"><span style="font-size:.74rem;color:var(--muted);white-space:nowrap">Match</span>
+          <div class="match-track"><div class="match-fill" id="b${u}" style="width:0%"></div></div>
+          <span class="match-pct">${c.match}%</span></div>
+        <span class="sev ${sevCls(c.severity)}">${sevIcon(c.severity)} ${c.severity}</span>
+        <div>
+          <div class="acc-item"><button class="acc-hdr" onclick="toggle('a${u}')">💡 Advice <span class="arr">▼</span></button><div class="acc-body" id="a${u}"><p>${c.advice}</p></div></div>
+          <div class="acc-item"><button class="acc-hdr" onclick="toggle('f${u}')">🚑 First Aid <span class="arr">▼</span></button><div class="acc-body" id="f${u}"><ul>${c.first_aid.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+          <div class="acc-item"><button class="acc-hdr" onclick="toggle('m${u}')">💊 Medicines <span class="arr">▼</span></button><div class="acc-body" id="m${u}"><div>${c.medicines.map(x=>`<span class="pill">💊 ${x}</span>`).join('')}</div><p style="font-size:.75rem;color:var(--muted);margin-top:6px">⚠️ Only take medicines as prescribed by a doctor.</p></div></div>
+        </div>
+        <div class="doc-box"><span style="font-size:1.5rem">👨‍⚕️</span><div class="doc-info"><small>Recommended</small><strong>${c.doctor}</strong><small style="color:var(--teal)">${c.specialist}</small></div></div>
+        <div style="margin-top:10px"><div style="font-family:Nunito,sans-serif;font-weight:800;font-size:.85rem;margin-bottom:7px">🗺️ Find Nearby</div>
+          <div class="hosp-grid">
+            <button class="hosp-btn hb1" onclick="openMap('${c.search_terms}')">📍 Google Maps</button>
+            <button class="hosp-btn hb2" onclick="openMap('${c.specialist} near me')">👨‍⚕️ Specialist</button>
+            <button class="hosp-btn hb3" onclick="openMap('24 hour emergency hospital near me')">🚨 Emergency</button>
+            <button class="hosp-btn hb4" onclick="openMap('blood test lab near me')">🧪 Lab Test</button>
+          </div></div></div>`;
+    });
+    html+=`<p style="text-align:center;font-size:.74rem;color:var(--muted);margin-top:7px">✅ Endee Vector DB · Cosine Similarity · ${d.conditions.length} matches found</p>`;
+    document.getElementById('results').innerHTML=html;
+    setTimeout(()=>{document.querySelectorAll('.match-fill').forEach((b,i)=>{if(d.conditions[i])b.style.width=d.conditions[i].match+'%';});},120);
+  }catch(e){document.getElementById('results').innerHTML='<div class="error-box">❌ Cannot connect. Run <code>python app.py</code> first.</div>';}
+  btn.disabled=false;t.textContent=lang==='ta'?'🔍 பகுப்பாய்வு':'🔍 Analyze Symptoms';
+}
+
+// ── Chat ──────────────────────────────────────────────────────
+async function sendChat(){
+  const inp=document.getElementById('chatIn'),msg=inp.value.trim();
+  if(!msg)return;
+  appendMsg(msg,'user');inp.value='';
+  const tp=document.createElement('div');tp.className='typing';tp.id='typing';tp.innerHTML='<span></span><span></span><span></span>';
+  document.getElementById('chatWin').appendChild(tp);scrollChat();
+  try{
+    const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})});
+    const d=await r.json();document.getElementById('typing')?.remove();appendMsg(d.response,'bot');
+  }catch{document.getElementById('typing')?.remove();appendMsg('Server error.','bot');}
+}
+function sendQ(t){document.getElementById('chatIn').value=t;sendChat();}
+function appendMsg(text,who){
+  const w=document.getElementById('chatWin'),d=document.createElement('div');
+  d.className='msg msg-'+who;d.innerHTML=text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  w.appendChild(d);scrollChat();
+}
+function scrollChat(){const w=document.getElementById('chatWin');w.scrollTop=w.scrollHeight;}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+  document.getElementById('symptoms').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey)analyze();});
+  // Energy row
+  const er=document.getElementById('energyRow');
+  for(let i=1;i<=10;i++){const b=document.createElement('button');b.className='energy-btn'+(i===5?' active':'');b.textContent=i;b.id='e'+i;b.onclick=()=>setEnergy(i);er.appendChild(b);}
+  // Today date
+  document.getElementById('todayDate').textContent=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+});
+
+// ── BMI ───────────────────────────────────────────────────────
+function setGender(g){gender=g;document.getElementById('gMale').classList.toggle('active',g==='male');document.getElementById('gFemale').classList.toggle('active',g==='female');}
+async function calcBMI(){
+  const h=parseFloat(document.getElementById('bHeight').value),w=parseFloat(document.getElementById('bWeight').value),a=parseInt(document.getElementById('bAge').value);
+  if(!h||!w||!a){alert('Please fill in height, weight and age!');return;}
+  try{
+    const res=await fetch('/bmi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({height:h,weight:w,age:a,gender})});
+    const d=await res.json();if(d.error){alert(d.error);return;}
+    lastBMI=d;showBMIResult(d);
+  }catch(e){alert('Server error.');}
+}
+function showBMIResult(d){
+  const bmiColors={Underweight:'#3b82f6','Normal Weight':'#06d6a0',Overweight:'#ffd166',Obese:'#ef233c'};
+  const bgColors={Underweight:'#eff6ff','Normal Weight':'#f0fdf4',Overweight:'#fffbeb',Obese:'#fef2f2'};
+  const col=bmiColors[d.category]||'#4361ee',bg=bgColors[d.category]||'#f0f4ff';
+  const bmiPct=Math.min(100,Math.max(0,((d.bmi-10)/40)*100));
+  const tips={
+    Underweight:['🥗 Eat calorie-dense nutritious foods','💪 Add strength training to build muscle','🥛 Include protein in every meal','🩺 Consult a nutritionist for a weight gain plan'],
+    'Normal Weight':['✅ Maintain your healthy lifestyle','🏃 Stay active — 30 min exercise daily','🥦 Eat balanced meals with all food groups','😴 Get 7-9 hours of sleep each night'],
+    Overweight:['🚶 Start with 30 min walks daily','🥗 Reduce processed and sugary foods','💧 Drink 2-3 litres of water daily','🩺 Consult a doctor for a weight management plan'],
+    Obese:['🩺 Consult a doctor immediately','🚶 Begin with gentle low-impact exercise','🥗 Focus on portion control','💧 Stay hydrated, avoid sugary drinks'],
+  };
+
+  // ── Vector DB risk conditions block ─────────────────────────
+  const risks = d.risk_conditions || [];
+  const riskHtml = risks.length ? `
+    <div style="margin-top:16px;background:rgba(123,45,139,.06);border:2px solid #c4b5fd;border-radius:14px;padding:14px;">
+      <div style="font-family:Nunito,sans-serif;font-weight:800;font-size:.92rem;color:#6d28d9;margin-bottom:4px">
+        🔷 Endee Vector DB — Health Risks Linked to Your BMI
+      </div>
+      <div style="font-size:.74rem;color:#7c3aed;margin-bottom:10px;font-style:italic">
+        Query: "${d.vector_query}" · ${d.db_source}
+      </div>
+      ${risks.map((r,i)=>`
+        <div style="background:white;border-radius:10px;padding:11px;margin-bottom:8px;border-left:4px solid ${['#4361ee','#00c9a7','#f72585'][i]||'#ccc'}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-family:Nunito,sans-serif;font-weight:800;font-size:.9rem">${r.condition}</span>
+            <span style="font-size:.76rem;font-weight:700;background:#eff6ff;color:#4361ee;padding:2px 8px;border-radius:12px">${r.match}% match</span>
+          </div>
+          <span class="sev ${sevCls(r.severity)}">${sevIcon(r.severity)} ${r.severity}</span>
+          <div style="font-size:.82rem;color:var(--muted);margin-top:5px">💡 ${r.advice}</div>
+        </div>`).join('')}
+      <div style="font-size:.72rem;color:#7c3aed;margin-top:4px">⚠️ These are potential health risks associated with your BMI profile — not a diagnosis.</div>
+    </div>` : '';
+
+  const html=`<div class="bmi-result" style="background:${bg};border:2px solid ${col}30;">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div class="score-circle" style="border-color:${col};background:${bg}">
+        <span class="score-num" style="color:${col}">${d.bmi}</span>
+        <span class="score-lbl" style="color:${col}">BMI</span>
+      </div>
+      <div>
+        <div style="font-family:Nunito,sans-serif;font-size:1.3rem;font-weight:900;color:${col}">${d.category}</div>
+        <div style="font-size:.85rem;color:var(--muted)">Health Score: <strong style="color:${col};font-size:1.1rem">${d.health_score}/100</strong></div>
+        <div style="font-size:.82rem;color:var(--muted);margin-top:3px">Risk Level: <strong>${d.risk}</strong></div>
+      </div>
+    </div>
+    <div class="bmi-bar-container">
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:6px">BMI Scale</div>
+      <div class="bmi-bar-track"><div class="bmi-marker" id="bmiMark" style="left:0%"></div></div>
+      <div class="bmi-bar-labels"><span>10</span><span>18.5</span><span>25</span><span>30</span><span>50</span></div>
+    </div>
+    <div class="bmi-stats-grid">
+      <div class="bmi-stat"><div class="val" style="color:var(--blue)">${d.ideal_min}–${d.ideal_max} kg</div><div class="lbl">Ideal Weight Range</div></div>
+      <div class="bmi-stat"><div class="val" style="color:var(--mint)">${d.calories} kcal</div><div class="lbl">Daily Calories Needed</div></div>
+      <div class="bmi-stat"><div class="val" style="color:var(--orange)">${d.height} cm</div><div class="lbl">Your Height</div></div>
+      <div class="bmi-stat"><div class="val" style="color:var(--purple)">${d.weight} kg</div><div class="lbl">Your Weight</div></div>
+    </div>
+    <div class="tip-list">
+      <div style="font-family:Nunito,sans-serif;font-weight:800;margin-bottom:8px;font-size:.9rem">💡 Personalised Health Tips</div>
+      ${(tips[d.category]||[]).map(t=>`<div class="tip-item"><span>✅</span><span>${t}</span></div>`).join('')}
+    </div>
+    ${riskHtml}
+    <button class="btn btn-green" style="width:100%;justify-content:center;margin-top:12px" onclick="showTab('report',document.querySelector('[onclick*=report]'))">📄 Include in PDF Report</button>
+  </div>`;
+  document.getElementById('bmiResult').innerHTML=html;
+  setTimeout(()=>{const m=document.getElementById('bmiMark');if(m)m.style.left=bmiPct+'%';},150);
+}
+
+// ── Diary ─────────────────────────────────────────────────────
+function setMood(emoji,label){selMood=emoji;selMoodLbl=label;document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));document.getElementById('mood-'+label.toLowerCase())?.classList.add('active');}
+function setEnergy(n){selEnergy=n;document.querySelectorAll('.energy-btn').forEach((b,i)=>{b.classList.toggle('active',i+1===n);});}
+
+async function saveDiary(){
+  const sym = document.getElementById('diarySym').value;
+  const entry={mood:selMood,mood_label:selMoodLbl,energy:selEnergy,symptoms:sym,notes:document.getElementById('diaryNotes').value};
+  try{
+    const res = await fetch('/diary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
+    const data = await res.json();
+    document.getElementById('diarySym').value='';
+    document.getElementById('diaryNotes').value='';
+    loadDiary();
+    // Show vector match alert if symptoms were entered
+    if(data.vector_match){
+      const vm = data.vector_match;
+      alert(`✅ Diary saved!\n\n🔷 Endee Vector DB auto-detected:\n${vm.condition} (${vm.match}% match)\nSeverity: ${vm.severity}\n\n💡 ${vm.advice}`);
+    } else {
+      alert('✅ Diary entry saved!');
+    }
+  }catch{alert('Error saving diary.');}
+}
+
+async function loadDiary(){
+  try{
+    const r=await fetch('/diary'),data=await r.json();
+    buildCalendar(data);
+    const list=document.getElementById('diaryList');
+    if(!data.length){list.innerHTML='<div class="empty"><div class="empty-icon">📔</div><p>No diary entries yet.<br>Save today\'s entry above!</p></div>';return;}
+    list.innerHTML=data.slice(0,10).map(e=>{
+      const vm = e.vector_match;
+      const vmHtml = vm ? `
+        <div style="margin-top:8px;background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:9px;padding:9px">
+          <div style="font-size:.72rem;color:#7c3aed;font-weight:700;margin-bottom:3px">🔷 Endee Vector DB Auto-Match</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:.84rem;font-family:Nunito,sans-serif;font-weight:800">${vm.condition}</span>
+            <span style="font-size:.73rem;background:#ede9fe;color:#6d28d9;padding:2px 7px;border-radius:10px;font-weight:700">${vm.match}%</span>
+          </div>
+          <span class="sev ${sevCls(vm.severity)}" style="margin-top:4px;display:inline-flex">${sevIcon(vm.severity)} ${vm.severity}</span>
+          <div style="font-size:.8rem;color:var(--muted);margin-top:4px">💡 ${vm.advice}</div>
+        </div>` : '';
+      return `<div class="diary-item">
+        <div>
+          <div class="diary-date">📅 ${e.display}</div>
+          <div class="diary-meta"><span class="diary-mood">${e.mood}</span><span style="font-size:.82rem;font-weight:600">${e.mood_label}</span><span class="diary-energy">⚡ Energy: ${e.energy}/10</span></div>
+          ${e.symptoms?`<div class="diary-sym">🤒 ${e.symptoms}</div>`:''}
+          ${e.notes?`<div style="font-size:.82rem;color:var(--muted);margin-top:4px">📝 ${e.notes}</div>`:''}
+          ${vmHtml}
+        </div>
+        <span class="sev ${sevCls(vm?.severity||'')} ">${sevIcon(vm?.severity||'')} ${vm?.severity||'—'}</span>
+      </div>`;
+    }).join('');
+  }catch{}
+}
+function buildCalendar(data){
+  const grid=document.getElementById('calGrid');grid.innerHTML='';
+  const moodClass={'Great':'mood-great','Good':'mood-good','Neutral':'mood-neutral','Low':'mood-bad','Sick':'mood-bad'};
+  const entryMap={};data.forEach(e=>entryMap[e.date]=e);
+  const today=new Date(),start=new Date(today);start.setDate(today.getDate()-27);
+  ['S','M','T','W','T','F','S'].forEach(d=>{const h=document.createElement('div');h.style.cssText='text-align:center;font-size:.68rem;font-weight:700;color:var(--muted);padding:3px';h.textContent=d;grid.appendChild(h);});
+  for(let i=0;i<28;i++){
+    const dt=new Date(start);dt.setDate(start.getDate()+i);
+    const key=dt.toISOString().split('T')[0];
+    const entry=entryMap[key];
+    const cell=document.createElement('div');
+    cell.className='cal-day'+(entry?' has-entry '+(moodClass[entry.mood_label]||''):'');
+    if(key===today.toISOString().split('T')[0])cell.style.fontWeight='900';
+    cell.textContent=dt.getDate();
+    if(entry)cell.title=`${entry.mood} ${entry.mood_label} | Energy: ${entry.energy}`;
+    grid.appendChild(cell);
+  }
+}
+async function clearDiary(){if(!confirm('Clear all diary entries?'))return;await fetch('/diary',{method:'DELETE'});loadDiary();}
+
+// ── Report Tab ────────────────────────────────────────────────
+function loadReport(){
+  const el=document.getElementById('reportContent');
+  if(!lastAnalysis){
+    el.innerHTML=`<div class="no-data-box">📭 No analysis data yet.<br>Go to the <strong>🔍 Analyze</strong> tab first, enter your symptoms and click Analyze. Then come back here to download your PDF report!</div>`;return;
+  }
+  const c=lastAnalysis.conditions[0];
+  el.innerHTML=`
+    <div class="report-preview">
+      <div class="rp-icon">📄</div>
+      <h3>Health Report Ready!</h3>
+      <p>Your analysis for <strong>"${lastAnalysis.symptoms}"</strong> is ready to download as a professional PDF.</p>
+    </div>
+    <div class="report-includes">
+      <div class="ri-card"><span class="ri-icon">👤</span><div class="ri-text"><strong>Patient Info</strong><span>${lastAnalysis.name||'Anonymous'} ${lastAnalysis.age?'('+lastAnalysis.age+' yrs)':''}</span></div></div>
+      <div class="ri-card"><span class="ri-icon">🦠</span><div class="ri-text"><strong>Top Condition</strong><span>${c?.condition_en||c?.condition||'—'}</span></div></div>
+      <div class="ri-card"><span class="ri-icon">💊</span><div class="ri-text"><strong>Medicines</strong><span>${c?.medicines?.slice(0,2).join(', ')||'—'}</span></div></div>
+      <div class="ri-card"><span class="ri-icon">⚖️</span><div class="ri-text"><strong>BMI Data</strong><span>${lastBMI?`BMI ${lastBMI.bmi} — ${lastBMI.category}`:'Go to BMI tab to include'}</span></div></div>
+    </div>
+    ${lastBMI?'':'<div class="no-data-box" style="margin-bottom:14px">💡 Tip: Go to ⚖️ BMI tab, calculate your BMI, then come back — it will be included in the PDF!</div>'}
+    <button class="btn btn-pdf" onclick="downloadPDF()">📥 Download PDF Report</button>`;
+}
+async function downloadPDF(){
+  if(!lastAnalysis){alert('Please analyze symptoms first!');return;}
+  try{
+    const body={...lastAnalysis,bmi_data:lastBMI||null};
+    const res=await fetch('/report/pdf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!res.ok){alert('Error generating PDF.');return;}
+    const blob=await res.blob();
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=`MediCheck_Report_${new Date().toISOString().split('T')[0]}.pdf`;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  }catch(e){alert('Error: '+e.message);}
+}
+
+// ── Trends ────────────────────────────────────────────────────
+async function loadTrends(){
+  try{
+    const [sr,hr]=await Promise.all([fetch('/stats'),fetch('/history')]);
+    const s=await sr.json();
+    document.getElementById('stTotal').textContent=s.total;
+    document.getElementById('stMild').textContent=s.severity_count?.Mild||0;
+    document.getElementById('stSevere').textContent=s.severity_count?.Severe||0;
+    const wl=Object.keys(s.weekly||{}).slice(-14),wd=wl.map(k=>s.weekly[k]);
+    if(tChart)tChart.destroy();
+    tChart=new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:wl.length?wl:['No data'],datasets:[{label:'Queries',data:wd.length?wd:[0],borderColor:'#4361ee',backgroundColor:'rgba(67,97,238,.1)',fill:true,tension:.4,pointBackgroundColor:'#4361ee',pointRadius:5}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+    const cl=Object.keys(s.condition_count||{}).slice(0,8),cd=cl.map(k=>s.condition_count[k]),colors=['#4361ee','#00c9a7','#ff6b35','#f72585','#ffd166','#06d6a0','#7b2d8b','#ef233c'];
+    if(cChart)cChart.destroy();
+    cChart=new Chart(document.getElementById('condChart'),{type:'bar',data:{labels:cl.length?cl:['No data'],datasets:[{data:cd.length?cd:[0],backgroundColor:colors,borderRadius:8}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+    const sv=s.severity_count||{};
+    if(sChart)sChart.destroy();
+    sChart=new Chart(document.getElementById('sevChart'),{type:'doughnut',data:{labels:['Mild','Moderate','Severe'],datasets:[{data:[sv.Mild||0,sv.Moderate||0,sv.Severe||0],backgroundColor:['#06d6a0','#ffd166','#ef233c'],borderWidth:0,hoverOffset:8}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});
+    if(s.total>0){
+      const top=Object.entries(s.condition_count||{}).sort((a,b)=>b[1]-a[1])[0];
+      const sevR=Math.round(((sv.Severe||0)/s.total)*100);
+      document.getElementById('insightsBox').innerHTML=`<div style="display:grid;gap:8px">
+        <div style="background:#eff6ff;border-radius:10px;padding:12px"><strong>🏆 Most common:</strong> ${top?top[0]:'—'} (${top?top[1]:0}x)</div>
+        <div style="background:${sevR>30?'#fee2e2':'#dcfce7'};border-radius:10px;padding:12px"><strong>${sevR>30?'⚠️ Warning:':'✅ Good:'}</strong> ${sevR}% severe queries. ${sevR>30?'Please see a doctor soon!':'Keep monitoring!'}</div>
+        <div style="background:#fff8e1;border-radius:10px;padding:12px"><strong>📊 Summary:</strong> Total ${s.total} · Mild: ${sv.Mild||0} · Moderate: ${sv.Moderate||0} · Severe: ${sv.Severe||0}</div>
+      </div>`;
+    }
+  }catch(e){console.error(e);}
+}
+
+// ── Hospital ──────────────────────────────────────────────────
+function openMap(q){window.open('https://www.google.com/maps/search/'+encodeURIComponent(q),'_blank');}
+function searchHosp(){const c=document.getElementById('cityIn').value.trim();if(!c){alert('Enter city!');return;}openMap('hospital near '+c);}
+</script>
+</body>
+</html>

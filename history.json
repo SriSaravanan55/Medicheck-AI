@@ -1,0 +1,763 @@
+[
+  {
+    "date": "25 Apr 2026, 10:53 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "back bone pain",
+    "top_result": "Arthritis",
+    "severity": "Moderate",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Arthritis",
+        "condition_en": "Arthritis",
+        "match": 41.5,
+        "advice": "Ice packs, rest, gentle exercise. Physiotherapy helps.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Ice pack 15-20 mins",
+          "Rest joint",
+          "Gentle exercises",
+          "Warm compress for stiffness"
+        ],
+        "medicines": [
+          "Ibuprofen 400mg",
+          "Diclofenac gel",
+          "Calcium + Vit D",
+          "Glucosamine"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Rheumatologist",
+        "search_terms": "rheumatologist orthopaedic hospital near me"
+      },
+      {
+        "condition": "UTI",
+        "condition_en": "UTI",
+        "match": 38.3,
+        "advice": "Urine culture test. Antibiotics as prescribed. Drink lots of water.",
+        "severity": "Mild-Moderate",
+        "first_aid": [
+          "2-3 litres water daily",
+          "Urinate frequently",
+          "Avoid caffeine",
+          "Good hygiene",
+          "Warm compress"
+        ],
+        "medicines": [
+          "Nitrofurantoin (prescribed)",
+          "Cranberry supplements"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Urologist",
+        "search_terms": "urologist hospital near me"
+      },
+      {
+        "condition": "Dengue Fever",
+        "condition_en": "Dengue Fever",
+        "match": 24.0,
+        "advice": "Blood test immediately. Avoid aspirin. Drink coconut water. Monitor platelet count.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "CBC blood test",
+          "Coconut water",
+          "Stay hydrated",
+          "Monitor rashes",
+          "Rest"
+        ],
+        "medicines": [
+          "Paracetamol ONLY",
+          "ORS",
+          "Papaya leaf extract"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "dengue blood test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "25 Apr 2026, 10:52 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "toung pain",
+    "top_result": "Dengue Fever",
+    "severity": "Moderate-Severe",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Dengue Fever",
+        "condition_en": "Dengue Fever",
+        "match": 31.8,
+        "advice": "Blood test immediately. Avoid aspirin. Drink coconut water. Monitor platelet count.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "CBC blood test",
+          "Coconut water",
+          "Stay hydrated",
+          "Monitor rashes",
+          "Rest"
+        ],
+        "medicines": [
+          "Paracetamol ONLY",
+          "ORS",
+          "Papaya leaf extract"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "dengue blood test hospital near me"
+      },
+      {
+        "condition": "Arthritis",
+        "condition_en": "Arthritis",
+        "match": 29.0,
+        "advice": "Ice packs, rest, gentle exercise. Physiotherapy helps.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Ice pack 15-20 mins",
+          "Rest joint",
+          "Gentle exercises",
+          "Warm compress for stiffness"
+        ],
+        "medicines": [
+          "Ibuprofen 400mg",
+          "Diclofenac gel",
+          "Calcium + Vit D",
+          "Glucosamine"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Rheumatologist",
+        "search_terms": "rheumatologist orthopaedic hospital near me"
+      },
+      {
+        "condition": "COVID-19",
+        "condition_en": "COVID-19",
+        "match": 27.3,
+        "advice": "Isolate immediately and get tested. Monitor oxygen. Call doctor if O2 < 94%.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "Isolate in separate room",
+          "Monitor temperature",
+          "Check oxygen level",
+          "Drink warm fluids",
+          "Prone sleeping position"
+        ],
+        "medicines": [
+          "Paracetamol",
+          "Vitamin C & Zinc",
+          "Doctor-prescribed antivirals"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Pulmonologist",
+        "search_terms": "COVID test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "25 Apr 2026, 10:52 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "throat pain",
+    "top_result": "Strep Throat",
+    "severity": "Moderate",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Strep Throat",
+        "condition_en": "Strep Throat",
+        "match": 59.5,
+        "advice": "Doctor for throat swab. Antibiotics if bacterial.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Salt water gargle",
+          "Warm liquids",
+          "Ice chips",
+          "Rest voice"
+        ],
+        "medicines": [
+          "Amoxicillin (prescribed)",
+          "Paracetamol",
+          "Betadine gargle"
+        ],
+        "doctor": "General Physician",
+        "specialist": "ENT Specialist",
+        "search_terms": "ENT specialist hospital near me"
+      },
+      {
+        "condition": "Flu / Influenza",
+        "condition_en": "Flu / Influenza",
+        "match": 53.1,
+        "advice": "Rest, stay hydrated, take paracetamol. See doctor if fever exceeds 103°F or lasts more than 5 days.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Rest and sleep",
+          "Drink warm fluids",
+          "Take paracetamol every 6 hrs",
+          "Gargle warm salt water",
+          "Steam inhalation"
+        ],
+        "medicines": [
+          "Paracetamol (Dolo 650)",
+          "Cetirizine",
+          "Strepsils",
+          "Vicks VapoRub"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "general physician near me"
+      },
+      {
+        "condition": "COVID-19",
+        "condition_en": "COVID-19",
+        "match": 39.3,
+        "advice": "Isolate immediately and get tested. Monitor oxygen. Call doctor if O2 < 94%.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "Isolate in separate room",
+          "Monitor temperature",
+          "Check oxygen level",
+          "Drink warm fluids",
+          "Prone sleeping position"
+        ],
+        "medicines": [
+          "Paracetamol",
+          "Vitamin C & Zinc",
+          "Doctor-prescribed antivirals"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Pulmonologist",
+        "search_terms": "COVID test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "25 Apr 2026, 10:52 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "throaat pain",
+    "top_result": "Dengue Fever",
+    "severity": "Moderate-Severe",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Dengue Fever",
+        "condition_en": "Dengue Fever",
+        "match": 28.5,
+        "advice": "Blood test immediately. Avoid aspirin. Drink coconut water. Monitor platelet count.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "CBC blood test",
+          "Coconut water",
+          "Stay hydrated",
+          "Monitor rashes",
+          "Rest"
+        ],
+        "medicines": [
+          "Paracetamol ONLY",
+          "ORS",
+          "Papaya leaf extract"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "dengue blood test hospital near me"
+      },
+      {
+        "condition": "UTI",
+        "condition_en": "UTI",
+        "match": 28.5,
+        "advice": "Urine culture test. Antibiotics as prescribed. Drink lots of water.",
+        "severity": "Mild-Moderate",
+        "first_aid": [
+          "2-3 litres water daily",
+          "Urinate frequently",
+          "Avoid caffeine",
+          "Good hygiene",
+          "Warm compress"
+        ],
+        "medicines": [
+          "Nitrofurantoin (prescribed)",
+          "Cranberry supplements"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Urologist",
+        "search_terms": "urologist hospital near me"
+      },
+      {
+        "condition": "Arthritis",
+        "condition_en": "Arthritis",
+        "match": 27.4,
+        "advice": "Ice packs, rest, gentle exercise. Physiotherapy helps.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Ice pack 15-20 mins",
+          "Rest joint",
+          "Gentle exercises",
+          "Warm compress for stiffness"
+        ],
+        "medicines": [
+          "Ibuprofen 400mg",
+          "Diclofenac gel",
+          "Calcium + Vit D",
+          "Glucosamine"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Rheumatologist",
+        "search_terms": "rheumatologist orthopaedic hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "25 Apr 2026, 10:50 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "headache, stiff neck, light sensitivity",
+    "top_result": "Meningitis (Possible)",
+    "severity": "Severe",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Meningitis (Possible)",
+        "condition_en": "Meningitis (Possible)",
+        "match": 69.5,
+        "advice": "MEDICAL EMERGENCY — Go to ER immediately.",
+        "severity": "Severe",
+        "first_aid": [
+          "Call 108 NOW",
+          "Do not give food/water",
+          "Keep patient calm",
+          "Avoid bright lights",
+          "Rush to ER"
+        ],
+        "medicines": [
+          "NO self-medication — IV antibiotics needed"
+        ],
+        "doctor": "EMERGENCY",
+        "specialist": "Neurologist",
+        "search_terms": "emergency hospital 24 hours near me"
+      },
+      {
+        "condition": "Migraine",
+        "condition_en": "Migraine",
+        "match": 59.5,
+        "advice": "Dark quiet room, cold compress, water. Avoid screens.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Dark quiet room",
+          "Cold compress",
+          "Drink water",
+          "Avoid screens"
+        ],
+        "medicines": [
+          "Sumatriptan (prescribed)",
+          "Ibuprofen",
+          "Domperidone for nausea"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Neurologist",
+        "search_terms": "neurologist hospital near me"
+      },
+      {
+        "condition": "Malaria (Possible)",
+        "condition_en": "Malaria (Possible)",
+        "match": 42.7,
+        "advice": "Blood smear test immediately. Requires prescription treatment.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "Blood test now",
+          "Paracetamol for fever",
+          "Fluids",
+          "Mosquito net",
+          "Full-sleeve clothing"
+        ],
+        "medicines": [
+          "Artemisinin (prescribed only)",
+          "Paracetamol"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "malaria test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "25 Apr 2026, 10:47 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "eye redish",
+    "top_result": "Conjunctivitis",
+    "severity": "Mild",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Conjunctivitis",
+        "condition_en": "Conjunctivitis",
+        "match": 56.8,
+        "advice": "Avoid touching eyes, separate towels, see doctor for drops.",
+        "severity": "Mild",
+        "first_aid": [
+          "Wash eyes with water",
+          "Warm compress",
+          "No contact lenses",
+          "Separate towels"
+        ],
+        "medicines": [
+          "Moxifloxacin drops (prescribed)",
+          "Lubricating drops",
+          "Artificial tears"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Ophthalmologist",
+        "search_terms": "eye doctor ophthalmologist near me"
+      },
+      {
+        "condition": "Common Cold",
+        "condition_en": "Common Cold",
+        "match": 36.4,
+        "advice": "Resolves in 7-10 days. Rest, fluids, saline spray. No antibiotics needed.",
+        "severity": "Mild",
+        "first_aid": [
+          "Saline nasal spray",
+          "Warm fluids",
+          "Rest",
+          "Avoid cold drinks"
+        ],
+        "medicines": [
+          "Cetirizine 10mg",
+          "Vitamin C",
+          "Saline spray",
+          "Strepsils"
+        ],
+        "doctor": "General Physician",
+        "specialist": "ENT Specialist",
+        "search_terms": "ENT doctor clinic near me"
+      },
+      {
+        "condition": "Meningitis (Possible)",
+        "condition_en": "Meningitis (Possible)",
+        "match": 21.4,
+        "advice": "MEDICAL EMERGENCY — Go to ER immediately.",
+        "severity": "Severe",
+        "first_aid": [
+          "Call 108 NOW",
+          "Do not give food/water",
+          "Keep patient calm",
+          "Avoid bright lights",
+          "Rush to ER"
+        ],
+        "medicines": [
+          "NO self-medication — IV antibiotics needed"
+        ],
+        "doctor": "EMERGENCY",
+        "specialist": "Neurologist",
+        "search_terms": "emergency hospital 24 hours near me"
+      }
+    ]
+  },
+  {
+    "date": "25 Apr 2026, 10:44 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "vomite and toung tastlessness",
+    "top_result": "Gastroenteritis",
+    "severity": "Mild-Moderate",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Gastroenteritis",
+        "condition_en": "Gastroenteritis",
+        "match": 40.3,
+        "advice": "ORS, bland diet, rest. See doctor if lasts more than 2 days.",
+        "severity": "Mild-Moderate",
+        "first_aid": [
+          "ORS every 15 mins",
+          "Avoid spicy/fatty food",
+          "Bland diet",
+          "Rest",
+          "Wash hands"
+        ],
+        "medicines": [
+          "ORS (Electral)",
+          "Domperidone",
+          "Ondansetron",
+          "Probiotics"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Gastroenterologist",
+        "search_terms": "gastro doctor hospital near me"
+      },
+      {
+        "condition": "Migraine",
+        "condition_en": "Migraine",
+        "match": 31.2,
+        "advice": "Dark quiet room, cold compress, water. Avoid screens.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Dark quiet room",
+          "Cold compress",
+          "Drink water",
+          "Avoid screens"
+        ],
+        "medicines": [
+          "Sumatriptan (prescribed)",
+          "Ibuprofen",
+          "Domperidone for nausea"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Neurologist",
+        "search_terms": "neurologist hospital near me"
+      },
+      {
+        "condition": "COVID-19",
+        "condition_en": "COVID-19",
+        "match": 29.9,
+        "advice": "Isolate immediately and get tested. Monitor oxygen. Call doctor if O2 < 94%.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "Isolate in separate room",
+          "Monitor temperature",
+          "Check oxygen level",
+          "Drink warm fluids",
+          "Prone sleeping position"
+        ],
+        "medicines": [
+          "Paracetamol",
+          "Vitamin C & Zinc",
+          "Doctor-prescribed antivirals"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Pulmonologist",
+        "search_terms": "COVID test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "25 Apr 2026, 10:44 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "vomite and toung tastlessness",
+    "top_result": "Gastroenteritis",
+    "severity": "Mild-Moderate",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Gastroenteritis",
+        "condition_en": "Gastroenteritis",
+        "match": 40.3,
+        "advice": "ORS, bland diet, rest. See doctor if lasts more than 2 days.",
+        "severity": "Mild-Moderate",
+        "first_aid": [
+          "ORS every 15 mins",
+          "Avoid spicy/fatty food",
+          "Bland diet",
+          "Rest",
+          "Wash hands"
+        ],
+        "medicines": [
+          "ORS (Electral)",
+          "Domperidone",
+          "Ondansetron",
+          "Probiotics"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Gastroenterologist",
+        "search_terms": "gastro doctor hospital near me"
+      },
+      {
+        "condition": "Migraine",
+        "condition_en": "Migraine",
+        "match": 31.2,
+        "advice": "Dark quiet room, cold compress, water. Avoid screens.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Dark quiet room",
+          "Cold compress",
+          "Drink water",
+          "Avoid screens"
+        ],
+        "medicines": [
+          "Sumatriptan (prescribed)",
+          "Ibuprofen",
+          "Domperidone for nausea"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Neurologist",
+        "search_terms": "neurologist hospital near me"
+      },
+      {
+        "condition": "COVID-19",
+        "condition_en": "COVID-19",
+        "match": 29.9,
+        "advice": "Isolate immediately and get tested. Monitor oxygen. Call doctor if O2 < 94%.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "Isolate in separate room",
+          "Monitor temperature",
+          "Check oxygen level",
+          "Drink warm fluids",
+          "Prone sleeping position"
+        ],
+        "medicines": [
+          "Paracetamol",
+          "Vitamin C & Zinc",
+          "Doctor-prescribed antivirals"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Pulmonologist",
+        "search_terms": "COVID test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "25 Apr 2026, 10:40 AM",
+    "name": "king",
+    "age": "18",
+    "symptoms": "finger pain",
+    "top_result": "Arthritis",
+    "severity": "Moderate",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Arthritis",
+        "condition_en": "Arthritis",
+        "match": 35.0,
+        "advice": "Ice packs, rest, gentle exercise. Physiotherapy helps.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Ice pack 15-20 mins",
+          "Rest joint",
+          "Gentle exercises",
+          "Warm compress for stiffness"
+        ],
+        "medicines": [
+          "Ibuprofen 400mg",
+          "Diclofenac gel",
+          "Calcium + Vit D",
+          "Glucosamine"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Rheumatologist",
+        "search_terms": "rheumatologist orthopaedic hospital near me"
+      },
+      {
+        "condition": "Dengue Fever",
+        "condition_en": "Dengue Fever",
+        "match": 28.1,
+        "advice": "Blood test immediately. Avoid aspirin. Drink coconut water. Monitor platelet count.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "CBC blood test",
+          "Coconut water",
+          "Stay hydrated",
+          "Monitor rashes",
+          "Rest"
+        ],
+        "medicines": [
+          "Paracetamol ONLY",
+          "ORS",
+          "Papaya leaf extract"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "dengue blood test hospital near me"
+      },
+      {
+        "condition": "UTI",
+        "condition_en": "UTI",
+        "match": 26.9,
+        "advice": "Urine culture test. Antibiotics as prescribed. Drink lots of water.",
+        "severity": "Mild-Moderate",
+        "first_aid": [
+          "2-3 litres water daily",
+          "Urinate frequently",
+          "Avoid caffeine",
+          "Good hygiene",
+          "Warm compress"
+        ],
+        "medicines": [
+          "Nitrofurantoin (prescribed)",
+          "Cranberry supplements"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Urologist",
+        "search_terms": "urologist hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "24 Apr 2026, 08:24 AM",
+    "name": "Tom hary",
+    "age": "26",
+    "symptoms": "heahache, cheast pain ,joint pain, cough",
+    "top_result": "Flu / Influenza",
+    "severity": "Moderate",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Flu / Influenza",
+        "condition_en": "Flu / Influenza",
+        "match": 42.0,
+        "advice": "Rest, stay hydrated, take paracetamol. See doctor if fever exceeds 103°F or lasts more than 5 days.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Rest and sleep",
+          "Drink warm fluids",
+          "Take paracetamol every 6 hrs",
+          "Gargle warm salt water",
+          "Steam inhalation"
+        ],
+        "medicines": [
+          "Paracetamol (Dolo 650)",
+          "Cetirizine",
+          "Strepsils",
+          "Vicks VapoRub"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "general physician near me"
+      },
+      {
+        "condition": "Dengue Fever",
+        "condition_en": "Dengue Fever",
+        "match": 41.6,
+        "advice": "Blood test immediately. Avoid aspirin. Drink coconut water. Monitor platelet count.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "CBC blood test",
+          "Coconut water",
+          "Stay hydrated",
+          "Monitor rashes",
+          "Rest"
+        ],
+        "medicines": [
+          "Paracetamol ONLY",
+          "ORS",
+          "Papaya leaf extract"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "dengue blood test hospital near me"
+      },
+      {
+        "condition": "Arthritis",
+        "condition_en": "Arthritis",
+        "match": 41.3,
+        "advice": "Ice packs, rest, gentle exercise. Physiotherapy helps.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Ice pack 15-20 mins",
+          "Rest joint",
+          "Gentle exercises",
+          "Warm compress for stiffness"
+        ],
+        "medicines": [
+          "Ibuprofen 400mg",
+          "Diclofenac gel",
+          "Calcium + Vit D",
+          "Glucosamine"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Rheumatologist",
+        "search_terms": "rheumatologist orthopaedic hospital near me"
+      }
+    ]
+  }
+]
