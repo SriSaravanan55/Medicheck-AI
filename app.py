@@ -544,7 +544,7 @@ def report_pdf():
     return send_file(buf, mimetype="application/pdf",
                      as_attachment=True, download_name=name)
 
+setup_db()
+
 if __name__ == '__main__':
-    setup_db()
-    print("\n🚀 MediCheck AI v4 running at http://localhost:5000\n")
     app.run(debug=False, port=5000)

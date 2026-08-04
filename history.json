@@ -1,5 +1,453 @@
 [
   {
+    "date": "03 Aug 2026, 07:19 PM",
+    "name": "hitter",
+    "age": "",
+    "symptoms": "headache, stiff neck, light sensitivity",
+    "top_result": "Meningitis (Possible)",
+    "severity": "Severe",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Meningitis (Possible)",
+        "condition_en": "Meningitis (Possible)",
+        "match": 69.5,
+        "advice": "MEDICAL EMERGENCY — Go to ER immediately.",
+        "severity": "Severe",
+        "first_aid": [
+          "Call 108 NOW",
+          "Do not give food/water",
+          "Keep patient calm",
+          "Avoid bright lights",
+          "Rush to ER"
+        ],
+        "medicines": [
+          "NO self-medication — IV antibiotics needed"
+        ],
+        "doctor": "EMERGENCY",
+        "specialist": "Neurologist",
+        "search_terms": "emergency hospital 24 hours near me"
+      },
+      {
+        "condition": "Migraine",
+        "condition_en": "Migraine",
+        "match": 59.5,
+        "advice": "Dark quiet room, cold compress, water. Avoid screens.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Dark quiet room",
+          "Cold compress",
+          "Drink water",
+          "Avoid screens"
+        ],
+        "medicines": [
+          "Sumatriptan (prescribed)",
+          "Ibuprofen",
+          "Domperidone for nausea"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Neurologist",
+        "search_terms": "neurologist hospital near me"
+      },
+      {
+        "condition": "Malaria (Possible)",
+        "condition_en": "Malaria (Possible)",
+        "match": 42.7,
+        "advice": "Blood smear test immediately. Requires prescription treatment.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "Blood test now",
+          "Paracetamol for fever",
+          "Fluids",
+          "Mosquito net",
+          "Full-sleeve clothing"
+        ],
+        "medicines": [
+          "Artemisinin (prescribed only)",
+          "Paracetamol"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "malaria test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "27 Apr 2026, 10:22 AM",
+    "name": "alexi",
+    "age": "65",
+    "symptoms": "தலைவலி",
+    "top_result": "Meningitis (Possible)",
+    "severity": "Severe",
+    "lang": "ta",
+    "conditions": [
+      {
+        "condition": "மூளை காய்ச்சல்",
+        "condition_en": "Meningitis (Possible)",
+        "match": 52.7,
+        "advice": "அவசரநிலை — உடனடியாக மருத்துவமனைக்கு செல்லுங்கள்.",
+        "severity": "Severe",
+        "first_aid": [
+          "Call 108 NOW",
+          "Do not give food/water",
+          "Keep patient calm",
+          "Avoid bright lights",
+          "Rush to ER"
+        ],
+        "medicines": [
+          "NO self-medication — IV antibiotics needed"
+        ],
+        "doctor": "EMERGENCY",
+        "specialist": "Neurologist",
+        "search_terms": "emergency hospital 24 hours near me"
+      },
+      {
+        "condition": "ஒற்றைத் தலைவலி",
+        "condition_en": "Migraine",
+        "match": 48.1,
+        "advice": "இருட்டான அமைதியான அறையில் ஓய்வெடுங்கள்.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Dark quiet room",
+          "Cold compress",
+          "Drink water",
+          "Avoid screens"
+        ],
+        "medicines": [
+          "Sumatriptan (prescribed)",
+          "Ibuprofen",
+          "Domperidone for nausea"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Neurologist",
+        "search_terms": "neurologist hospital near me"
+      },
+      {
+        "condition": "டெங்கு காய்ச்சல்",
+        "condition_en": "Dengue Fever",
+        "match": 32.2,
+        "advice": "இரத்த பரிசோதனை செய்யுங்கள். ஆஸ்பிரின் தவிருங்கள்.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "CBC blood test",
+          "Coconut water",
+          "Stay hydrated",
+          "Monitor rashes",
+          "Rest"
+        ],
+        "medicines": [
+          "Paracetamol ONLY",
+          "ORS",
+          "Papaya leaf extract"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "dengue blood test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "27 Apr 2026, 10:21 AM",
+    "name": "alexi",
+    "age": "65",
+    "symptoms": "காய்ச்சல், இருமல், தொண்டை வலி",
+    "top_result": "Flu / Influenza",
+    "severity": "Moderate",
+    "lang": "ta",
+    "conditions": [
+      {
+        "condition": "காய்ச்சல் / இன்ஃப்ளுயன்ஸா",
+        "condition_en": "Flu / Influenza",
+        "match": 74.6,
+        "advice": "ஓய்வெடுங்கள். பாராசிட்டமால் எடுங்கள். காய்ச்சல் 103°F மீறினால் மருத்துவரை பாருங்கள்.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Rest and sleep",
+          "Drink warm fluids",
+          "Take paracetamol every 6 hrs",
+          "Gargle warm salt water",
+          "Steam inhalation"
+        ],
+        "medicines": [
+          "Paracetamol (Dolo 650)",
+          "Cetirizine",
+          "Strepsils",
+          "Vicks VapoRub"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "general physician near me"
+      },
+      {
+        "condition": "தொண்டை நோய்",
+        "condition_en": "Strep Throat",
+        "match": 68.0,
+        "advice": "தொண்டை பரிசோதனைக்கு மருத்துவரை பாருங்கள்.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Salt water gargle",
+          "Warm liquids",
+          "Ice chips",
+          "Rest voice"
+        ],
+        "medicines": [
+          "Amoxicillin (prescribed)",
+          "Paracetamol",
+          "Betadine gargle"
+        ],
+        "doctor": "General Physician",
+        "specialist": "ENT Specialist",
+        "search_terms": "ENT specialist hospital near me"
+      },
+      {
+        "condition": "மலேரியா",
+        "condition_en": "Malaria (Possible)",
+        "match": 57.4,
+        "advice": "உடனடியாக இரத்த பரிசோதனை செய்யுங்கள்.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "Blood test now",
+          "Paracetamol for fever",
+          "Fluids",
+          "Mosquito net",
+          "Full-sleeve clothing"
+        ],
+        "medicines": [
+          "Artemisinin (prescribed only)",
+          "Paracetamol"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "malaria test hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "27 Apr 2026, 09:21 AM",
+    "name": "alexi",
+    "age": "24",
+    "symptoms": "eye red , headache , lose motion",
+    "top_result": "Conjunctivitis",
+    "severity": "Mild",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Conjunctivitis",
+        "condition_en": "Conjunctivitis",
+        "match": 50.1,
+        "advice": "Avoid touching eyes, separate towels, see doctor for drops.",
+        "severity": "Mild",
+        "first_aid": [
+          "Wash eyes with water",
+          "Warm compress",
+          "No contact lenses",
+          "Separate towels"
+        ],
+        "medicines": [
+          "Moxifloxacin drops (prescribed)",
+          "Lubricating drops",
+          "Artificial tears"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Ophthalmologist",
+        "search_terms": "eye doctor ophthalmologist near me"
+      },
+      {
+        "condition": "Meningitis (Possible)",
+        "condition_en": "Meningitis (Possible)",
+        "match": 47.1,
+        "advice": "MEDICAL EMERGENCY — Go to ER immediately.",
+        "severity": "Severe",
+        "first_aid": [
+          "Call 108 NOW",
+          "Do not give food/water",
+          "Keep patient calm",
+          "Avoid bright lights",
+          "Rush to ER"
+        ],
+        "medicines": [
+          "NO self-medication — IV antibiotics needed"
+        ],
+        "doctor": "EMERGENCY",
+        "specialist": "Neurologist",
+        "search_terms": "emergency hospital 24 hours near me"
+      },
+      {
+        "condition": "Common Cold",
+        "condition_en": "Common Cold",
+        "match": 40.6,
+        "advice": "Resolves in 7-10 days. Rest, fluids, saline spray. No antibiotics needed.",
+        "severity": "Mild",
+        "first_aid": [
+          "Saline nasal spray",
+          "Warm fluids",
+          "Rest",
+          "Avoid cold drinks"
+        ],
+        "medicines": [
+          "Cetirizine 10mg",
+          "Vitamin C",
+          "Saline spray",
+          "Strepsils"
+        ],
+        "doctor": "General Physician",
+        "specialist": "ENT Specialist",
+        "search_terms": "ENT doctor clinic near me"
+      }
+    ]
+  },
+  {
+    "date": "27 Apr 2026, 07:29 AM",
+    "name": "alexi",
+    "age": "24",
+    "symptoms": "i feel hot and tired",
+    "top_result": "Malaria (Possible)",
+    "severity": "Moderate-Severe",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Malaria (Possible)",
+        "condition_en": "Malaria (Possible)",
+        "match": 39.6,
+        "advice": "Blood smear test immediately. Requires prescription treatment.",
+        "severity": "Moderate-Severe",
+        "first_aid": [
+          "Blood test now",
+          "Paracetamol for fever",
+          "Fluids",
+          "Mosquito net",
+          "Full-sleeve clothing"
+        ],
+        "medicines": [
+          "Artemisinin (prescribed only)",
+          "Paracetamol"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "malaria test hospital near me"
+      },
+      {
+        "condition": "Flu / Influenza",
+        "condition_en": "Flu / Influenza",
+        "match": 38.1,
+        "advice": "Rest, stay hydrated, take paracetamol. See doctor if fever exceeds 103°F or lasts more than 5 days.",
+        "severity": "Moderate",
+        "first_aid": [
+          "Rest and sleep",
+          "Drink warm fluids",
+          "Take paracetamol every 6 hrs",
+          "Gargle warm salt water",
+          "Steam inhalation"
+        ],
+        "medicines": [
+          "Paracetamol (Dolo 650)",
+          "Cetirizine",
+          "Strepsils",
+          "Vicks VapoRub"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Infectious Disease Specialist",
+        "search_terms": "general physician near me"
+      },
+      {
+        "condition": "Possible Cardiac Event",
+        "condition_en": "Possible Cardiac Event",
+        "match": 32.6,
+        "advice": "EMERGENCY — Call 108. Chew aspirin 325mg if available.",
+        "severity": "Severe",
+        "first_aid": [
+          "Call 108 immediately",
+          "Chew aspirin 325mg",
+          "Loosen clothing",
+          "Lie down",
+          "Do not eat/drink"
+        ],
+        "medicines": [
+          "Aspirin 325mg (chew)"
+        ],
+        "doctor": "EMERGENCY Cardiologist",
+        "specialist": "Cardiologist",
+        "search_terms": "cardiac emergency hospital near me"
+      }
+    ]
+  },
+  {
+    "date": "27 Apr 2026, 07:27 AM",
+    "name": "alexi",
+    "age": "24",
+    "symptoms": "pale skin, red eyes,red marks in body",
+    "top_result": "Conjunctivitis",
+    "severity": "Mild",
+    "lang": "en",
+    "conditions": [
+      {
+        "condition": "Conjunctivitis",
+        "condition_en": "Conjunctivitis",
+        "match": 44.7,
+        "advice": "Avoid touching eyes, separate towels, see doctor for drops.",
+        "severity": "Mild",
+        "first_aid": [
+          "Wash eyes with water",
+          "Warm compress",
+          "No contact lenses",
+          "Separate towels"
+        ],
+        "medicines": [
+          "Moxifloxacin drops (prescribed)",
+          "Lubricating drops",
+          "Artificial tears"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Ophthalmologist",
+        "search_terms": "eye doctor ophthalmologist near me"
+      },
+      {
+        "condition": "Allergic Reaction",
+        "condition_en": "Allergic Reaction",
+        "match": 29.0,
+        "advice": "Remove allergen. Antihistamine. Call 108 for breathing difficulty.",
+        "severity": "Mild-Severe",
+        "first_aid": [
+          "Remove allergen",
+          "Cetirizine 10mg",
+          "Cold compress",
+          "Do NOT scratch",
+          "Call 108 if breathing issues"
+        ],
+        "medicines": [
+          "Cetirizine 10mg",
+          "Hydrocortisone cream",
+          "Calamine lotion"
+        ],
+        "doctor": "General Physician",
+        "specialist": "Dermatologist / Allergist",
+        "search_terms": "dermatologist allergist near me"
+      },
+      {
+        "condition": "Common Cold",
+        "condition_en": "Common Cold",
+        "match": 26.3,
+        "advice": "Resolves in 7-10 days. Rest, fluids, saline spray. No antibiotics needed.",
+        "severity": "Mild",
+        "first_aid": [
+          "Saline nasal spray",
+          "Warm fluids",
+          "Rest",
+          "Avoid cold drinks"
+        ],
+        "medicines": [
+          "Cetirizine 10mg",
+          "Vitamin C",
+          "Saline spray",
+          "Strepsils"
+        ],
+        "doctor": "General Physician",
+        "specialist": "ENT Specialist",
+        "search_terms": "ENT doctor clinic near me"
+      }
+    ]
+  },
+  {
     "date": "25 Apr 2026, 10:53 AM",
     "name": "king",
     "age": "18",
